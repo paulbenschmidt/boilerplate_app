@@ -1,0 +1,5 @@
+export { Header } from "./Header"
+export { HeroSection } from "./HeroSection"
+export { Features } from "./Features"
+export { HowItWorks } from "./HowItWorks"
+export { Footer } from "./Footer"

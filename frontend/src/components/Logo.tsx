@@ -1,0 +1,59 @@
+import Link from 'next/link'
+import NextImage from 'next/image'
+
+interface LogoProps {
+  onClick?: () => void
+  href?: string
+  size?: 'sm' | 'md' | 'lg'
+}
+
+export function Logo({ onClick, href, size = 'md' }: LogoProps) {
+  const sizeClasses = {
+    sm: 'w-6 h-6',
+    md: 'w-8 h-8',
+    lg: 'w-9 h-9',
+    xl: 'w-10 h-10'
+  }
+
+  // Larger icon sizes prevent fuzziness on mobile devices with 2x-3x pixel density
+  const iconSizes = {
+    sm: 60,
+    md: 72,
+    lg: 84,
+    xl: 96
+  }
+
+  const logoContent = (
+    <div className={`${sizeClasses[size]} rounded-full bg-primary-350 flex items-center justify-center cursor-pointer hover:opacity-90 transition-opacity`}>
+      <NextImage
+        src="/test_logo.png"
+        alt="Friends of Friends Logo"
+        width={iconSizes[size]}
+        height={iconSizes[size]}
+        className="object-contain"
+      />
+    </div>
+  )
+
+  if (onClick) {
+    return (
+      <button
+        onClick={onClick}
+        className="bg-transparent border-none p-0"
+        aria-label="Friends of Friends Home"
+      >
+        {logoContent}
+      </button>
+    )
+  }
+
+  if (href) {
+    return (
+      <Link href={href} aria-label="Friends of Friends Home">
+        {logoContent}
+      </Link>
+    )
+  }
+
+  return logoContent
+}
